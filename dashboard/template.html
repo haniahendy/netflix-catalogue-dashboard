@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix catalogue 2008-2021: how the library changed shape</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --ink-soft: #4a5058;
+    --muted: #79818c;
+    --line: #e3e6ea;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --movie: #b3272d;
+    --tv: #2f6f9f;
+    --accent: #b3272d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 56px; }
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 { margin: 0 0 10px; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.01em; }
+  .lede { margin: 0; max-width: 62ch; color: var(--ink-soft); font-size: 16px; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .headline { margin: 14px 0 0; padding-left: 12px; border-left: 3px solid var(--accent);
+    color: var(--ink); font-size: 15px; max-width: 70ch; }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 24px;
+    align-items: flex-end;
+    margin: 28px 0 18px;
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .filter { display: flex; flex-direction: column; gap: 7px; }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .label output { text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 600; margin-left: 6px; }
+  .segmented { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .segmented button {
+    border: 0; background: transparent; padding: 8px 14px; font: inherit; font-size: 14px;
+    color: var(--ink-soft); cursor: pointer;
+  }
+  .segmented button + button { border-left: 1px solid var(--line); }
+  .segmented button:hover { background: #f1f3f6; }
+  .segmented button.active { background: var(--ink); color: #fff; }
+  .range { display: flex; gap: 10px; align-items: center; }
+  input[type="range"] { width: 130px; accent-color: var(--accent); }
+  select {
+    font: inherit; font-size: 14px; padding: 8px 10px; min-width: 180px;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+  }
+  .reset {
+    margin-left: auto; font: inherit; font-size: 14px; padding: 9px 16px; cursor: pointer;
+    background: transparent; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 8px;
+  }
+  .reset:hover { background: #f1f3f6; color: var(--ink); }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .kpi .k-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .kpi .k-value { font-size: 26px; font-weight: 650; letter-spacing: -.02em; margin-top: 4px; }
+  .kpi .k-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 8px; }
+  .card.wide { grid-column: span 3; }
+  .card.span2 { grid-column: span 2; }
+  figcaption { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .c-title { font-size: 15px; font-weight: 650; }
+  .c-note { font-size: 13px; color: var(--muted); }
+  .toggle { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .toggle button { border: 0; background: transparent; font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; color: var(--ink-soft); }
+  .toggle button.active { background: #eef1f5; color: var(--ink); font-weight: 600; }
+  .plot { width: 100%; height: 340px; }
+  .plot.tall { height: 400px; }
+  .empty { display: none; padding: 40px 0; text-align: center; color: var(--muted); }
+  footer { margin-top: 26px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--ink-soft); }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .card.wide, .card.span2 { grid-column: span 1; }
+    .reset { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Interactive dashboard &middot; 2008-2021</p>
+    <h1>How the Netflix catalogue changed shape</h1>
+    <p class="lede">
+      Every title in the catalogue, placed by the year Netflix added it, the country it came from
+      and the genres it sits in. <strong id="totalRows"></strong> titles, cleaned from the raw table.
+      Use the filters to ask a narrower question: pick a country to see what it contributes, or a
+      genre to watch it spread across years.
+    </p>
+    <p class="headline" id="headline"></p>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <div class="filter">
+      <span class="label" id="typeLabel">Type</span>
+      <div class="segmented" role="group" aria-labelledby="typeLabel" id="typeFilter">
+        <button type="button" data-type="all" class="active">All</button>
+        <button type="button" data-type="M">Movies</button>
+        <button type="button" data-type="T">TV shows</button>
+      </div>
+    </div>
+    <div class="filter">
+      <span class="label">Year added <output id="yearOut" for="yearMin yearMax">2008-2021</output></span>
+      <div class="range">
+        <input id="yearMin" type="range" min="2008" max="2021" step="1" value="2008" aria-label="Earliest year added">
+        <input id="yearMax" type="range" min="2008" max="2021" step="1" value="2021" aria-label="Latest year added">
+      </div>
+    </div>
+    <div class="filter">
+      <label class="label" for="countryFilter">Country</label>
+      <select id="countryFilter"></select>
+    </div>
+    <div class="filter">
+      <label class="label" for="genreFilter">Genre</label>
+      <select id="genreFilter"></select>
+    </div>
+    <button type="button" class="reset" id="reset">Reset filters</button>
+  </section>
+
+  <section class="kpis" id="kpis" aria-live="polite"></section>
+
+  <main class="grid">
+    <figure class="card wide">
+      <figcaption>
+        <span class="c-title">Titles added per year</span>
+        <span class="c-note">stacked by type; hover for the yearly split</span>
+      </figcaption>
+      <div id="chartYear" class="plot tall"></div>
+    </figure>
+
+    <figure class="card">
+      <figcaption>
+        <span class="c-title">Top countries</span>
+        <div class="toggle" id="countryMetric" role="group" aria-label="Country metric">
+          <button type="button" data-metric="count" class="active">Titles</button>
+          <button type="button" data-metric="share">Share</button>
+        </div>
+      </figcaption>
+      <div id="chartCountry" class="plot"></div>
+      <p class="c-note" style="margin:0 0 6px">Click a bar to filter by that country.</p>
+    </figure>
+
+    <figure class="card span2">
+      <figcaption>
+        <span class="c-title">Genre share over time</span>
+        <span class="c-note">share of each year's additions, top six genres in view; years with at least 30 additions</span>
+      </figcaption>
+      <div id="chartGenre" class="plot"></div>
+    </figure>
+
+    <figure class="card">
+      <figcaption>
+        <span class="c-title">Rating mix</span>
+        <span class="c-note">share of titles in view</span>
+      </figcaption>
+      <div id="chartRating" class="plot"></div>
+    </figure>
+
+    <figure class="card span2">
+      <figcaption>
+        <span class="c-title">How old is a title when it lands?</span>
+        <span class="c-note">distribution of release-to-addition gap, by type</span>
+      </figcaption>
+      <div id="chartAge" class="plot"></div>
+    </figure>
+  </main>
+
+  <div class="empty" id="empty">No titles match these filters. Widen the year range or reset.</div>
+
+  <footer>
+    Source: <a href="https://www.kaggle.com/datasets/shivamb/netflix-shows">Netflix Movies and TV Shows</a>
+    on Kaggle (CC0 public domain). Table snapshot used here: the 7,787-row copy distributed with
+    TidyTuesday on 2021-04-20. Country is the first country listed for each title; genres are the
+    three listed categories. Built with pandas and Plotly.
+  </footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/;
+</script>
+<script>/*__PLOTLY__*/</script>
+<script>
+(function () {
+  const records = DATA.records;
+  const YEARS = [];
+  for (let y = DATA.years[0]; y <= DATA.years[1]; y++) YEARS.push(y);
+
+  const state = { type: 'all', y0: DATA.years[0], y1: DATA.years[1], country: 'all', genre: 'all', countryMetric: 'count' };
+
+  const nf = new Intl.NumberFormat('en-US');
+  const pct = (v) => (v * 100).toFixed(1) + '%';
+  const MOVIE = '#b3272d', TV = '#2f6f9f', GREY = '#79818c';
+
+  document.getElementById('totalRows').textContent = nf.format(DATA.rows);
+
+  // ---- dropdown options -------------------------------------------------
+  const countryCounts = new Map();
+  const genreCounts = new Map();
+  for (const r of records) {
+    countryCounts.set(r.c, (countryCounts.get(r.c) || 0) + 1);
+    for (const g of r.g) genreCounts.set(g, (genreCounts.get(g) || 0) + 1);
+  }
+  const countryList = [...countryCounts.entries()].sort((a, b) => b[1] - a[1]);
+  const genreList = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
+
+  const countrySelect = document.getElementById('countryFilter');
+  countrySelect.innerHTML = '<option value="all">All countries</option>' +
+    countryList.map(([name, n]) => `<option value="${name}">${name} (${nf.format(n)})</option>`).join('');
+
+  const genreSelect = document.getElementById('genreFilter');
+  genreSelect.innerHTML = '<option value="all">All genres</option>' +
+    genreList.map(([name, n]) => `<option value="${name}">${name} (${nf.format(n)})</option>`).join('');
+
+  // ---- filtering --------------------------------------------------------
+  function rows() {
+    return records.filter((r) =>
+      (state.type === 'all' || r.t === state.type) &&
+      r.y >= state.y0 && r.y <= state.y1 &&
+      (state.country === 'all' || r.c === state.country) &&
+      (state.genre === 'all' || r.g.includes(state.genre))
+    );
+  }
+
+  const config = { displayModeBar: false, responsive: true };
+  const baseLayout = {
+    margin: { l: 44, r: 16, t: 8, b: 40 },
+    paper_bgcolor: 'rgba(0,0,0,0)',
+    plot_bgcolor: 'rgba(0,0,0,0)',
+    font: { family: 'inherit', size: 12, color: '#4a5058' },
+    hoverlabel: { bgcolor: '#16181d', font: { color: '#fff', size: 12 } },
+  };
+  const axis = (title) => ({
+    title: { text: title, font: { size: 11, color: '#79818c' } },
+    gridcolor: '#eceff3', zeroline: false, tickfont: { size: 11 },
+  });
+
+  // ---- charts -----------------------------------------------------------
+  function renderYear(data) {
+    const byYear = new Map(YEARS.map((y) => [y, { M: 0, T: 0 }]));
+    for (const r of data) byYear.get(r.y)[r.t] += 1;
+    const years = [...byYear.keys()];
+    const trace = (key, name, color) => ({
+      type: 'bar', name, x: years, y: years.map((y) => byYear.get(y)[key]),
+      marker: { color, line: { width: 0 } },
+      hovertemplate: '%{x}: %{y} ' + name.toLowerCase() + '<extra></extra>',
+    });
+    const traces = [trace('M', 'Movies', MOVIE), trace('T', 'TV shows', TV)];
+    Plotly.react('chartYear', traces, {
+      ...baseLayout, barmode: 'stack', bargap: 0.25,
+      xaxis: { ...axis('year added'), type: 'category', tickangle: 0 },
+      yaxis: { ...axis('titles'), rangemode: 'tozero' },
+      legend: { orientation: 'h', y: 1.12, x: 0, font: { size: 11 } },
+      hovermode: 'x unified',
+    }, config);
+  }
+
+  function renderCountry(data) {
+    const counts = new Map();
+    for (const r of data) counts.set(r.c, (counts.get(r.c) || 0) + 1);
+    const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).reverse();
+    const total = data.length || 1;
+    const isShare = state.countryMetric === 'share';
+    const values = top.map(([, n]) => (isShare ? n / total : n));
+    const names = top.map(([name]) => name);
+    const colors = top.map(([name]) => (name === state.country ? MOVIE : '#9aa3ad'));
+    Plotly.react('chartCountry', [{
+      type: 'bar', orientation: 'h', x: values, y: names,
+      marker: { color: colors },
+      text: top.map(([, n], i) => (isShare ? pct(values[i]) : nf.format(n))),
+      textposition: 'outside', cliponaxis: false,
+      hovertemplate: isShare ? '%{y}: %{x:.1%} of titles in view<extra></extra>'
+                             : '%{y}: %{x} titles<extra></extra>',
+    }], {
+      ...baseLayout, margin: { l: 118, r: 40, t: 6, b: 30 },
+      xaxis: { ...axis(isShare ? 'share of titles in view' : 'titles'),
+               tickformat: isShare ? '.0%' : ',d', range: [0, Math.max(...values, 0.0001) * 1.18] },
+      yaxis: { ...axis(''), tickfont: { size: 11 }, automargin: false },
+      showlegend: false,
+    }, config);
+    const el = document.getElementById('chartCountry');
+    el.removeAllListeners && el.removeAllListeners('plotly_click');
+    el.on('plotly_click', (ev) => {
+      const name = ev.points[0].y;
+      state.country = name;
+      countrySelect.value = name;
+      render();
+    });
+  }
+
+  function renderGenre(data) {
+    const years = YEARS.filter((y) => data.filter((r) => r.y === y).length >= 30);
+    const counts = new Map();
+    for (const r of data) for (const g of r.g) counts.set(g, (counts.get(g) || 0) + 1);
+    const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([g]) => g);
+    const palette = ['#16181d', '#b3272d', '#2f6f9f', '#6b8f71', '#c08b3e', '#79818c'];
+    const perYear = new Map(years.map((y) => [y, data.filter((r) => r.y === y)]));
+
+    const traces = top.map((g, i) => {
+      const countsByYear = years.map((y) => perYear.get(y).filter((r) => r.g.includes(g)).length);
+      const totals = years.map((y) => perYear.get(y).length || 1);
+      return {
+        type: 'scatter', mode: 'lines+markers', name: g,
+        x: years,
+        y: countsByYear.map((n, k) => n / totals[k]),
+        customdata: countsByYear,
+        line: { width: 2, color: palette[i] },
+        marker: { size: 5, color: palette[i] },
+        hovertemplate: '%{x} &middot; ' + g + ': %{y:.1%} of that year (%{customdata} titles)<extra></extra>',
+      };
+    });
+
+    Plotly.react('chartGenre', traces, {
+      ...baseLayout, margin: { l: 44, r: 12, t: 6, b: 64 },
+      xaxis: { ...axis('year added'), type: 'category' },
+      yaxis: { ...axis('share of additions'), tickformat: '.0%', rangemode: 'tozero' },
+      legend: { orientation: 'h', y: -0.22, x: 0, font: { size: 10 } },
+      hovermode: 'closest',
+    }, config);
+  }
+
+  function renderAge(data) {
+    const MAX_AGE = 40;
+    const ageOf = (r) => (r.ry ? Math.min(Math.max(r.y - r.ry, 0), MAX_AGE) : null);
+    const hist = (key, name, color) => {
+      const ages = data.filter((r) => r.t === key).map(ageOf).filter((a) => a !== null);
+      return {
+        type: 'histogram', name, x: ages,
+        xbins: { start: 0, end: MAX_AGE, size: 2 },
+        marker: { color, opacity: 0.72, line: { width: 0 } },
+        hovertemplate: name + ': %{y} titles added %{x} years after release<extra></extra>',
+      };
+    };
+    Plotly.react('chartAge', [hist('M', 'Movies', MOVIE), hist('T', 'TV shows', TV)], {
+      ...baseLayout, margin: { l: 48, r: 12, t: 6, b: 46 }, barmode: 'overlay',
+      xaxis: { ...axis('years between release and being added (40+ grouped at 40)'), range: [0, MAX_AGE] },
+      yaxis: { ...axis('titles') },
+      legend: { orientation: 'h', y: 1.12, x: 0, font: { size: 11 } },
+      bargap: 0.02,
+    }, config);
+  }
+
+  function renderRating(data) {
+    const counts = new Map();
+    for (const r of data) counts.set(r.r, (counts.get(r.r) || 0) + 1);
+    const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    const head = sorted.slice(0, 6);
+    const rest = sorted.slice(6).reduce((s, [, n]) => s + n, 0);
+    if (rest > 0) head.push(['Other', rest]);
+    const palette = ['#16181d', '#2f6f9f', '#b3272d', '#6b8f71', '#c08b3e', '#79818c', '#c9ced6'];
+    Plotly.react('chartRating', [{
+      type: 'pie', hole: 0.55, sort: false,
+      labels: head.map(([k]) => k), values: head.map(([, n]) => n),
+      marker: { colors: palette, line: { color: '#fff', width: 1 } },
+      textinfo: 'percent', textfont: { size: 11 },
+      hovertemplate: '%{label}: %{value} titles (%{percent})<extra></extra>',
+    }], {
+      ...baseLayout, margin: { l: 8, r: 8, t: 6, b: 8 },
+      showlegend: true, legend: { font: { size: 11 }, x: 1, y: 0.5, xanchor: 'left' },
+    }, config);
+  }
+
+  function renderKpis(data) {
+    const n = data.length;
+    const tv = data.filter((r) => r.t === 'T').length;
+    const countries = new Map();
+    const genres = new Map();
+    for (const r of data) {
+      countries.set(r.c, (countries.get(r.c) || 0) + 1);
+      for (const g of r.g) genres.set(g, (genres.get(g) || 0) + 1);
+    }
+    const top = (m) => [...m.entries()].sort((a, b) => b[1] - a[1])[0] || ['-', 0];
+    const [topCountry, topCountryN] = top(countries);
+    const [topGenre, topGenreN] = top(genres);
+    const runtimes = data.filter((r) => r.t === 'M' && r.d).map((r) => r.d).sort((a, b) => a - b);
+    const median = runtimes.length ? runtimes[Math.floor(runtimes.length / 2)] : null;
+
+    const cards = [
+      { label: 'Titles in view', value: nf.format(n), note: `of ${nf.format(DATA.rows)} in the catalogue` },
+      { label: 'Share of TV shows', value: n ? pct(tv / n) : '-', note: `${nf.format(tv)} TV shows` },
+      { label: 'Top country', value: topCountry, note: `${nf.format(topCountryN)} titles` },
+      { label: 'Top genre', value: topGenre, note: `${nf.format(topGenreN)} titles` },
+      { label: 'Median movie runtime', value: median ? median + ' min' : '-', note: 'movies in view' },
+    ];
+    document.getElementById('kpis').innerHTML = cards.map((c) => `
+      <div class="kpi">
+        <div class="k-label">${c.label}</div>
+        <div class="k-value">${c.value}</div>
+        <div class="k-note">${c.note}</div>
+      </div>`).join('');
+  }
+
+  // ---- wiring -----------------------------------------------------------
+  const yearMin = document.getElementById('yearMin');
+  const yearMax = document.getElementById('yearMax');
+  const yearOut = document.getElementById('yearOut');
+
+  function syncYears() {
+    if (Number(yearMin.value) > Number(yearMax.value)) {
+      if (document.activeElement === yearMin) yearMax.value = yearMin.value;
+      else yearMin.value = yearMax.value;
+    }
+    state.y0 = Number(yearMin.value);
+    state.y1 = Number(yearMax.value);
+    yearOut.textContent = state.y0 === state.y1 ? `${state.y0}` : `${state.y0}-${state.y1}`;
+  }
+
+  function render() {
+    const data = rows();
+    document.getElementById('empty').style.display = data.length ? 'none' : 'block';
+    renderKpis(data);
+    renderYear(data);
+    renderCountry(data);
+    renderGenre(data);
+    renderRating(data);
+    renderAge(data);
+  }
+
+  document.getElementById('typeFilter').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-type]');
+    if (!btn) return;
+    state.type = btn.dataset.type;
+    [...e.currentTarget.querySelectorAll('button')].forEach((b) => b.classList.toggle('active', b === btn));
+    render();
+  });
+
+  document.getElementById('countryMetric').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-metric]');
+    if (!btn) return;
+    state.countryMetric = btn.dataset.metric;
+    [...e.currentTarget.querySelectorAll('button')].forEach((b) => b.classList.toggle('active', b === btn));
+    render();
+  });
+
+  yearMin.addEventListener('input', () => { syncYears(); render(); });
+  yearMax.addEventListener('input', () => { syncYears(); render(); });
+  countrySelect.addEventListener('change', () => { state.country = countrySelect.value; render(); });
+  genreSelect.addEventListener('change', () => { state.genre = genreSelect.value; render(); });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    state.type = 'all'; state.country = 'all'; state.genre = 'all'; state.countryMetric = 'count';
+    yearMin.value = DATA.years[0]; yearMax.value = DATA.years[1];
+    countrySelect.value = 'all'; genreSelect.value = 'all';
+    document.querySelectorAll('#typeFilter button').forEach((b) => b.classList.toggle('active', b.dataset.type === 'all'));
+    document.querySelectorAll('#countryMetric button').forEach((b) => b.classList.toggle('active', b.dataset.metric === 'count'));
+    syncYears();
+    render();
+  });
+
+  function writeHeadline() {
+    const byYear = new Map();
+    for (const r of records) byYear.set(r.y, (byYear.get(r.y) || 0) + 1);
+    const peak = [...byYear.entries()].sort((a, b) => b[1] - a[1])[0];
+    const tvShare = (y) => {
+      const rowsY = records.filter((r) => r.y === y);
+      return rowsY.length ? rowsY.filter((r) => r.t === 'T').length / rowsY.length : null;
+    };
+    const first = tvShare(2015), last = tvShare(2020);
+    const parts = [];
+    if (peak) parts.push(`Additions peaked in ${peak[0]} at ${nf.format(peak[1])} titles.`);
+    if (first !== null && last !== null) {
+      parts.push(`TV shows were ${pct(first)} of what was added in 2015 and ${pct(last)} of what was added in 2020.`);
+    }
+    document.getElementById('headline').textContent = parts.join(' ');
+  }
+
+  writeHeadline();
+  syncYears();
+  render();
+})();
+</script>
+</body>
+</html>
